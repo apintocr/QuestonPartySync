@@ -4,6 +4,7 @@
 ## Author: António Pinto
 ## Version: @project-version@
 ## X-License: MIT
+## X-Website: https://github.com/apintocr/QuestonPartySync
 ## Category: Quests & Leveling
 ## IconTexture: Interface\AddOns\QuestonPartySync\Media\Icon
 ## AddonCompartmentFunc: QuestonPartySync_OnAddonCompartmentClick

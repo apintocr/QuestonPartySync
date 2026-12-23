@@ -9,7 +9,7 @@ From `c:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\Questo
 ```powershell
 git add -A
 git commit -m "chore: prepare QuestonPartySync for GitHub Flow"
-git remote add origin https://github.com/<your-user>/QuestonPartySync.git
+git remote add origin https://github.com/apintocr/QuestonPartySync.git
 git push -u origin main
 ```
 

@@ -1,5 +1,9 @@
 # Queston Party Sync
 
+[![CI](https://github.com/apintocr/QuestonPartySync/actions/workflows/ci.yml/badge.svg)](https://github.com/apintocr/QuestonPartySync/actions/workflows/ci.yml)
+[![Release](https://github.com/apintocr/QuestonPartySync/actions/workflows/release.yml/badge.svg)](https://github.com/apintocr/QuestonPartySync/actions/workflows/release.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
+
 **Queston Party Sync** is the co-op companion addon for **Queston Forever** (World of Warcraft: Forever, `16001`). It lets a party quest together seamlessly under the party leader's plan and waypoint—with zero background overhead when solo.
 
 ## Key Features
@@ -25,8 +29,8 @@
 - `/qps test full` — Solo loopback self-test (`test capture`, `test replay`, `test full`)
 
 ## Installation
-- **WowUp (Recommended):** In WowUp, choose **Install from URL** and paste this repository's GitHub URL. WowUp tracks tagged GitHub Releases (`QuestonPartySync-v*.zip` + `release.json`) automatically.
-- **Manual:** Download the latest `QuestonPartySync-*.zip` from **Releases** and extract it into `World of Warcraft\_forever_\Interface\AddOns\` so that `Interface\AddOns\QuestonPartySync\QuestonPartySync.toc` exists.
+- **WowUp (Recommended):** In WowUp, choose **Install from URL** and paste `https://github.com/apintocr/QuestonPartySync`. WowUp tracks tagged GitHub Releases (`QuestonPartySync-v*.zip` + `release.json`) automatically.
+- **Manual:** Download the latest `QuestonPartySync-*.zip` from [GitHub Releases](https://github.com/apintocr/QuestonPartySync/releases) and extract it into `World of Warcraft\_forever_\Interface\AddOns\` so that `Interface\AddOns\QuestonPartySync\QuestonPartySync.toc` exists.
 
 ## Development & Releases
 - Run static addon checks locally: `node tools/validate.mjs`
