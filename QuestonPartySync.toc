@@ -1,0 +1,33 @@
+## Interface: 16001
+## Title: Queston Party Sync
+## Notes: Co-op companion for Queston Forever: syncs leader plans & waypoints, diffs party quest logs, shares missing quests, and tracks party hold-ups with solo dormancy.
+## Author: António Pinto
+## Version: @project-version@
+## X-License: MIT
+## Category: Quests & Leveling
+## IconTexture: Interface\AddOns\QuestonPartySync\Media\Icon
+## AddonCompartmentFunc: QuestonPartySync_OnAddonCompartmentClick
+## Dependencies: QuestonForever
+## SavedVariables: QuestonPartySyncDB
+
+Locales\enUS.lua
+UI\Theme.lua
+Lib\Log.lua
+Lib\Party.lua
+Lib\Lifecycle.lua
+Lib\Protocol.lua
+Lib\Transport.lua
+Adapters\QuestonAdapter.lua
+Features\CombatQueue.lua
+Features\Presence.lua
+Features\QuestDiff.lua
+Features\ChainSync.lua
+Features\HoldUp.lua
+Features\AutoSync.lua
+Features\ManualSync.lua
+UI\RowBadges.lua
+UI\PartyHub.lua
+UI\Minimap.lua
+UI\QuestonHook.lua
+UI\Settings.lua
+Core.lua

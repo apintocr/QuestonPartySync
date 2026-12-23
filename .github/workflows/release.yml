@@ -1,0 +1,75 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate & Test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate TOC, media, Lua 5.1, and .pkgmeta
+        run: node tools/validate.mjs
+
+      - name: Install Lua 5.1 & Luacheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends lua5.1 luacheck
+
+      - name: Lint Lua with Luacheck
+        run: luacheck .
+
+      - name: Run Protocol unit tests
+        run: lua5.1 tests/test_protocol.lua
+
+  package:
+    name: Package & Publish Release
+    needs: validate
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Package addon & publish GitHub Release
+        uses: BigWigsMods/packager@v2
+        env:
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+          WOWI_API_TOKEN: ${{ secrets.WOWI_API_TOKEN }}
+
+      - name: Verify packaged ZIP layout
+        shell: bash
+        run: |
+          set -euo pipefail
+          zip_file=$(ls -1 .release/*.zip | head -n 1)
+          test -n "$zip_file"
+          contents=$(unzip -Z1 "$zip_file")
+          echo "$contents" | grep -qx "QuestonPartySync/QuestonPartySync.toc"
+          for forbidden in "QuestonPartySync/Listing/" "QuestonPartySync/tests/" "QuestonPartySync/tools/" "QuestonPartySync/.github/"; do
+            if echo "$contents" | grep -q "^${forbidden}"; then
+              echo "ERROR: Forbidden path found in release ZIP: ${forbidden}" >&2
+              exit 1
+            fi
+          done
+          echo "Verified ZIP layout in $zip_file"

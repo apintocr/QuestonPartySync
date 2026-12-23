@@ -1,0 +1,22 @@
+# Packager & build outputs
+.release/
+dist/
+*.zip
+
+# Linter & tool caches
+.luacheckcache
+node_modules/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors & backups
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.bak
+*.orig

@@ -1,0 +1,17 @@
+<Bindings>
+	<Binding name="QUESTONPARTYSYNC_SYNC" category="BINDING_HEADER_QUESTONPARTYSYNC">
+		if QuestonPartySync_RunBinding then QuestonPartySync_RunBinding("action") end
+	</Binding>
+	<Binding name="QUESTONPARTYSYNC_HUB" category="BINDING_HEADER_QUESTONPARTYSYNC">
+		if QuestonPartySync_RunBinding then QuestonPartySync_RunBinding("hub") end
+	</Binding>
+	<Binding name="QUESTONPARTYSYNC_MENU" category="BINDING_HEADER_QUESTONPARTYSYNC">
+		if QuestonPartySync_RunBinding then QuestonPartySync_RunBinding("menu") end
+	</Binding>
+	<Binding name="QUESTONPARTYSYNC_SHARE_PLAN" category="BINDING_HEADER_QUESTONPARTYSYNC">
+		if QuestonPartySync_RunBinding then QuestonPartySync_RunBinding("plan") end
+	</Binding>
+	<Binding name="QUESTONPARTYSYNC_SHARE_WAYPOINT" category="BINDING_HEADER_QUESTONPARTYSYNC">
+		if QuestonPartySync_RunBinding then QuestonPartySync_RunBinding("waypoint") end
+	</Binding>
+</Bindings>

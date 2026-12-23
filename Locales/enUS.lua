@@ -1,0 +1,198 @@
+local _, ns = ...
+
+local L = {
+    ADDON_TITLE = "Queston Party Sync",
+    ADDON_TAGLINE = "Co-op Plan, Waypoint & Quest Log Sync for Queston Forever",
+
+    -- Settings labels & tooltips
+    OPT_ENABLED = "Enable Party Sync",
+    OPT_ENABLED_TIP = "Allow sending and receiving Queston Forever sync updates in a party.",
+    OPT_SYNC_PLAN = "Include Chronicle Plan",
+    OPT_SYNC_PLAN_TIP = "Include the active Queston Forever Chronicle plan when syncing with the party.",
+    OPT_SYNC_WAYPOINT = "Include Waypoint & Quest Focus",
+    OPT_SYNC_WAYPOINT_TIP = "Include the active destination waypoint and focused quest when syncing with the party.",
+    OPT_AUTO_MILESTONES = "Auto-Sync on Milestones (Join, Leader Change, Stop Change)",
+    OPT_AUTO_MILESTONES_TIP = "Opt-in low-spam mode: as party leader, automatically push updates only when someone joins, leadership changes, or your active plan stop changes.",
+    OPT_TRACKER_BADGES = "Show Party Share & Hold-Up Badges on Queston Tracker",
+    OPT_TRACKER_BADGES_TIP = "Display custom share and waiting badges directly on Queston Forever quest rows when in a party.",
+    OPT_HOLDUP_ALERTS = "Show Party Hold-Up & All-Ready Chat Alerts",
+    OPT_HOLDUP_ALERTS_TIP = "Notify in chat once per quest when everyone finishes the active quest or when you finish while teammates are still working.",
+    OPT_HIDE_SOLO = "Dormant UI When Solo (Hide Buttons Outside Parties)",
+    OPT_HIDE_SOLO_TIP = "Hide the minimap button and Queston Plan bar button while solo. Listeners always stay dormant when solo.",
+    OPT_CHAT_MESSAGES = "Show Sync Messages in Chat",
+    OPT_CHAT_MESSAGES_TIP = "Print a short confirmation in chat when a plan or waypoint is sent or applied.",
+    OPT_MINIMAP_BUTTON = "Show Minimap Button",
+    OPT_MINIMAP_BUTTON_TIP = "Show a minimap button for quick sync, requests, and opening the Party Co-op Hub.",
+    OPT_DEBUG = "Debug Logging",
+    OPT_DEBUG_TIP = "Print detailed packet, chunking, and leader-matching diagnostics to chat.",
+
+    -- Roles
+    ROLE_LEADER = "Party Leader",
+    ROLE_MEMBER = "Party Member",
+    ROLE_SOLO = "Solo",
+
+    -- Minimap & context menu
+    MENU_ROLE = "Role: %s",
+    MENU_OPEN_HUB = "Open Party Co-op Hub",
+    MENU_SYNC_ALL = "Sync Plan & Waypoint to Party",
+    MENU_SYNC_PLAN = "Sync Plan Only",
+    MENU_SYNC_WAYPOINT = "Sync Waypoint Only",
+    MENU_REQUEST = "Request Update from Leader",
+    MENU_SHARE_ALL = "Share All Missing Quests",
+    MENU_DEBUG = "Debug Logging",
+    MENU_OPEN_SETTINGS = "Settings",
+    MENU_UNAVAILABLE = "Context menu is unavailable in this client state.",
+
+    TIP_LEADER = "Left-click: Sync current plan & waypoint to party",
+    TIP_MEMBER = "Left-click: Request current plan & waypoint from leader",
+    TIP_SOLO = "Solo (dormant): Join a party, or use /qps test full",
+    TIP_SHIFT_HUB = "Shift-Left-click: Open Party Co-op Hub",
+    TIP_RIGHT_CLICK = "Right-click: Options & actions | Drag: Move",
+    TIP_LAST_SYNC = "Last sync: %s",
+    TIP_COMBAT_QUEUED = "Queued for after combat: %s",
+
+    -- Embedded Queston UI button
+    QBTN_SYNC = "Sync Party",
+    QBTN_REQUEST = "Request Sync",
+    QBTN_SOLO = "Party Sync",
+    QBTN_TIP_LEADER = "Left-click: Sync current plan & waypoint to party",
+    QBTN_TIP_MEMBER = "Left-click: Request current plan & waypoint from party leader",
+    QBTN_TIP_SOLO = "Dormant while solo. Join a party to sync, or right-click for options.",
+
+    -- Tracker Row Badges
+    BADGE_SHARE_TITLE = "Missing From Party",
+    BADGE_SHARE_MISSING = "Missing: %s",
+    BADGE_SHARE_PREREQ = "Requires prerequisite: %s",
+    BADGE_SHARE_CLICK = "Left-click: Share quest with party",
+    BADGE_SHARE_LOCKED = "Not shareable (check prerequisites or pick-up NPC)",
+    BADGE_WAIT_TITLE = "Waiting on Party",
+    BADGE_WAIT_CLICK = "Left-click: Open Party Co-op Hub",
+
+    -- Party Co-op Hub
+    HUB_TITLE = "Queston Party Sync",
+    HUB_TAB_PARTY_MISSING = "Missing From Party (%d)",
+    HUB_TAB_MY_MISSING = "Missing From Me (%d)",
+    HUB_TAB_CHAINS = "Chain Sync (%d)",
+    HUB_TAB_STATUS = "Party Status",
+    HUB_BTN_SYNC_LEADER = "Sync Party",
+    HUB_BTN_SYNC_MEMBER = "Request Sync",
+    HUB_BTN_REFRESH = "Refresh Logs",
+    HUB_BTN_SHARE_ALL = "Share All",
+    HUB_BTN_SYNC_CHAINS = "Sync All Chains",
+    HUB_BTN_END_CATCHUP = "End Catch-Up",
+    HUB_BTN_SHARE = "Share",
+    HUB_BTN_ASK = "Ask",
+    HUB_BTN_LOCATE = "Locate",
+    HUB_BTN_SYNC_PLAN = "Sync Plan",
+    HUB_BTN_WAYPOINTS = "Waypoints",
+    HUB_EMPTY_SOLO = "Join a party to view teammate quests, share missing quests, and track sync status.",
+    HUB_EMPTY_PARTY_MISSING = "Everyone in your party already has your quests (or no missing quests detected).",
+    HUB_EMPTY_MY_MISSING = "You are not missing any uncompleted quests from your party.",
+    HUB_EMPTY_CHAINS = "No missing chain pre-quests detected across your party or active Chronicle plan.",
+    CHAIN_TAG_EVERYONE = "[Everyone Missing] ",
+    CHAIN_TAG_CATCHUP = "[Catch-Up] ",
+    CHAIN_CATCHUP_TITLE = "Party Pre-Quests",
+    CHAIN_NONE_NEEDED = "No missing chain pre-quests need syncing.",
+    CHAIN_NO_WAYPOINTS = "No starter pickup coordinates found for those pre-quests.",
+    CHAIN_PLAN_FAILED = "Could not build catch-up plan (%s).",
+    CHAIN_SENT_PLAN_AND_WP = "Synced catch-up plan '%s' & %d pre-quest pickup waypoint(s) to party.",
+    CHAIN_LOCAL_MEMBER_ONLY = "Set local catch-up plan '%s' & %d pickup waypoint(s) (only leader can push to party).",
+    CHAIN_LOCAL_SOLO = "Set solo pre-quest plan '%s' & %d pickup waypoint(s).",
+    CHAIN_SENT_WP_ONLY = "Sent %d pre-quest pickup waypoint(s) for '%s' to party.",
+    CHAIN_LOCAL_WP_ONLY = "Set %d pre-quest pickup waypoint(s) for '%s'.",
+    CHAIN_SYNCED_WP_QUEUE = "Synced %d pre-quest pickup waypoint(s) from %s: %s",
+    CHAIN_ENDED_CATCHUP = "Ended catch-up focus and restored main Chronicle plan.",
+    HUB_LACKING = "Missing on: %s",
+    HUB_HOLDERS = "Held by: %s",
+    HUB_PREREQ = "Prereq: %s",
+    HUB_NOT_PUSHABLE = "Not shareable",
+    HUB_STATUS_HEADER_MEMBERS = "Party Members & Sync State",
+    HUB_STATUS_HEADER_HOLDUP = "Focused Quest Progress",
+    HUB_STATUS_NO_FOCUS = "No quest currently focused in Queston Forever.",
+    HUB_PEER_ADDON = "QPS v%s",
+    HUB_PEER_QUESTON_ONLY = "Queston / Client only",
+    HUB_STATE_SYNCED = "Synced",
+    HUB_STATE_COMBAT = "In Combat (Deferred)",
+    HUB_STATE_PENDING = "Pending",
+    HUB_STATE_ERR = "Error",
+    HUB_STATE_UNKNOWN = "Ready",
+    HUB_CONTROLLER_HINT = "D-Pad Up/Down: Select | A / Enter: Action | LB/RB or Tab: Switch Tab | B / Esc: Close",
+
+    -- Presence & Hold-Up summaries
+    PRESENCE_SUMMARY = "%d/%d Synced",
+    PRESENCE_SUMMARY_COMBAT = "%d/%d Synced (%d in combat)",
+    PRESENCE_ADDON_COUNT = "Addon: %d/%d members",
+    HOLDUP_ALL_READY = "Party Ready to Turn In: %s!",
+    HOLDUP_WAITING = "You finished %s — waiting on %s",
+    HOLDUP_READY_SHORT = "Ready",
+
+    -- Chat status & feedback
+    CHAT_PREFIX = "|cff2ee59d[Queston Party Sync]|r ",
+    CHAT_WARN_PREFIX = "|cffffaa33[Queston Party Sync]|r ",
+    CHAT_DISABLED = "Party sync is currently disabled in Settings.",
+    CHAT_ENABLED_MSG = "Party sync enabled.",
+    CHAT_DISABLED_MSG = "Party sync disabled.",
+    CHAT_DEBUG_ON = "Debug logging enabled.",
+    CHAT_DEBUG_OFF = "Debug logging disabled.",
+    CHAT_NOT_IN_PARTY = "You are not in a party. For solo testing, run: /qps test full",
+    CHAT_NOT_LEADER = "Only the party leader can push updates. Left-click to request an update instead.",
+    CHAT_LEADER_IS_YOU = "You are the party leader; left-click to sync your party.",
+    CHAT_QUESTON_MISSING = "QuestonForever was not found; party sync is inactive.",
+
+    CHAT_SENT_PLAN = "Sent plan to party: %s (%d chunks)",
+    CHAT_SENT_WAYPOINT = "Sent waypoint to party: %s",
+    CHAT_NOTHING_TO_SEND = "No active Queston plan or waypoint to send (%s).",
+    CHAT_REQUESTED = "Requested current plan & waypoint from party leader.",
+    CHAT_REQUEST_FAILED = "Could not send sync request (%s).",
+
+    CHAT_SYNCED_PLAN = "Synced plan from %s: %s",
+    CHAT_SYNCED_WAYPOINT = "Synced waypoint from %s: %s",
+    CHAT_PLAN_RETRYING = "Queston is still loading quest data; retrying plan sync...",
+    CHAT_PLAN_FAILED = "Could not apply plan from %s (%s).",
+    CHAT_WAYPOINT_FAILED = "Could not apply waypoint from %s (%s).",
+    CHAT_IN_COMBAT = "In combat — queued %s to apply automatically when combat ends.",
+    CHAT_COMBAT_FLUSH = "Combat ended — applying queued sync update...",
+
+    CHAT_SHARED_QUEST = "Shared quest with party: %s",
+    CHAT_SHARE_FAILED = "Could not share quest (%s).",
+    CHAT_SHARE_ALL_DONE = "Sharing %d missing quest(s) with party...",
+    CHAT_SHARE_ALL_NONE = "No shareable missing quests found.",
+    CHAT_ASK_SENT = "Asked party to share: %s",
+    CHAT_ASK_RECEIVED = "%s is asking you to share: %s",
+    CHAT_LOCATE_SET = "Waypoint set for: %s",
+    CHAT_LOCATE_NONE = "No coordinates found for quest %s.",
+    CHAT_LOGS_REFRESHED = "Requested fresh quest logs from party.",
+
+    -- Solo loopback test messages
+    CHAT_TEST_CAPTURE_START = "Loopback capture started: whispering current plan/waypoint to yourself...",
+    CHAT_TEST_CAPTURE_DONE = "Captured %d server-routed packet(s). Switch/clear your plan, then run: /qps test replay",
+    CHAT_TEST_CAPTURE_EMPTY = "No packets were captured. Make sure you have an active Queston plan or waypoint.",
+    CHAT_TEST_REPLAY_EMPTY = "Nothing captured yet. Run /qps test capture first.",
+    CHAT_TEST_REPLAY_START = "Replaying %d captured packet(s) as party leader...",
+    CHAT_TEST_FULL_START = "Running full solo loopback (REQ -> P1/W1 -> Apply) over WHISPER...",
+
+    CHAT_STATUS = "Enabled: %s | Role: %s | Presence: %s | Debug: %s | Last: %s",
+    CHAT_STATUS_ON = "Yes",
+    CHAT_STATUS_OFF = "No",
+    CHAT_NONE = "None",
+    CHAT_HELP = "Commands: /qps (settings), /qps hub, /qps chains, /qps sync, /qps plan, /qps waypoint, /qps request, /qps shareall, /qps menu, /qps debug, /qps test [capture|replay|full], /qps status",
+    OPTIONS_UNAVAILABLE = "Addon options are unavailable in this client state.",
+    CANNOT_OPEN_IN_COMBAT = "Cannot open addon settings during combat.",
+
+    -- Keybindings
+    BINDING_HEADER = "Queston Party Sync",
+    BINDING_SYNC = "Sync Party / Request Update",
+    BINDING_HUB = "Toggle Party Co-op Hub",
+    BINDING_MENU = "Open Sync Menu",
+    BINDING_SHARE_PLAN = "Sync Plan Only",
+    BINDING_SHARE_WAYPOINT = "Sync Waypoint Only",
+}
+
+ns.L = L
+
+_G.BINDING_HEADER_QUESTONPARTYSYNC = L.BINDING_HEADER
+_G.BINDING_NAME_QUESTONPARTYSYNC_SYNC = L.BINDING_SYNC
+_G.BINDING_NAME_QUESTONPARTYSYNC_HUB = L.BINDING_HUB
+_G.BINDING_NAME_QUESTONPARTYSYNC_MENU = L.BINDING_MENU
+_G.BINDING_NAME_QUESTONPARTYSYNC_SHARE_PLAN = L.BINDING_SHARE_PLAN
+_G.BINDING_NAME_QUESTONPARTYSYNC_SHARE_WAYPOINT = L.BINDING_SHARE_WAYPOINT
