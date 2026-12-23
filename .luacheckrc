@@ -1,8 +1,11 @@
 std = "lua51"
+self = false
 max_line_length = false
 
 ignore = {
     "212/_.*",
+    "212/self",
+    "432/self",
 }
 
 exclude_files = {

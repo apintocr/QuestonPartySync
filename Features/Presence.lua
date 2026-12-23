@@ -162,7 +162,10 @@ function Presence:GetMembers()
         local unit = "party" .. i
         if UnitExists and UnitExists(unit) then
             local short = ns.Party:ShortName(ns.Party:FullUnitName(unit) or (UnitName and UnitName(unit))) or unit
-            local _, classToken = UnitClass and UnitClass(unit)
+            local classToken
+            if UnitClass then
+                _, classToken = UnitClass(unit)
+            end
             local peer = self.peers[short]
             list[#list + 1] = {
                 name = short,
