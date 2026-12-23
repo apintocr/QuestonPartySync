@@ -15,12 +15,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "24"
 
       - name: Validate TOC, media, Lua 5.1, and .pkgmeta
         run: node tools/validate.mjs
@@ -28,7 +28,8 @@ jobs:
       - name: Install Lua 5.1 & Luacheck
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends lua5.1 luacheck
+          sudo apt-get install -y --no-install-recommends lua5.1 liblua5.1-0-dev luarocks
+          sudo luarocks --lua-version=5.1 install luacheck
 
       - name: Lint Lua with Luacheck
         run: luacheck .
@@ -46,7 +47,7 @@ jobs:
 
     steps:
       - name: Checkout repository (full history)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
